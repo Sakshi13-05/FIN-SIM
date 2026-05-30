@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | FinSim</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container wide">
+    <div class="topbar">
+        <h1>Admin Dashboard</h1>
+        <a th:href="@{/logout}" class="btn secondary">Logout</a>
+    </div>
+
+    <form method="get" th:action="@{/admin/dashboard}" class="filter-form">
+        <label>Min Balance<input type="number" name="minBalance" step="0.01" th:value="${minBalance}"></label>
+        <label>Max Balance<input type="number" name="maxBalance" step="0.01" th:value="${maxBalance}"></label>
+        <button type="submit" class="btn primary">Filter</button>
+        <a th:href="@{/admin/dashboard}" class="btn secondary">Clear</a>
+    </form>
+
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>Balance</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>W Limit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.username}"></td>
+            <td th:text="'₹' + ${#numbers.formatDecimal(user.balance, 1, 2)}"></td>
+            <td th:text="${user.phone}"></td>
+            <td th:text="${user.email}"></td>
+            <td th:text="${user.gender}"></td>
+            <td th:text="'₹' + ${#numbers.formatDecimal(user.wlimit, 1, 2)}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(users)}">
+            <td colspan="6" class="empty">No users found.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSim | Virtual Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container landing">
+    <div class="hero">
+        <h1>Virtual Banking System</h1>
+        <p>Manage deposits, transfers, and your passbook in the browser.</p>
+    </div>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <div class="card-grid">
+        <a class="card" th:href="@{/admin/login}">
+            <h2>Admin</h2>
+            <p>View all customers and filter by balance.</p>
+        </a>
+        <a class="card" th:href="@{/login}">
+            <h2>Existing Customer</h2>
+            <p>Log in to your account.</p>
+        </a>
+        <a class="card" th:href="@{/signup}">
+            <h2>New Customer</h2>
+            <p>Create a new banking account.</p>
+        </a>
+    </div>
+
+    <p class="hint">Demo users: <strong>deepak / pass123</strong> or <strong>priya / pass123</strong></p>
+</div>
+</body>
+</html>

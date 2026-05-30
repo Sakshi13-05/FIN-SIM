@@ -3,7 +3,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.nio.file.*;
 import java.util.*;
-import com.google.gson.*;
+//import com.google.gson.*;
 
 class QuizApp extends JFrame {
     private int i= 0;
@@ -113,9 +113,9 @@ class QuizApp extends JFrame {
             try
             {
                 String result = new String(Files.readAllBytes(p));
-                Gson gson=new Gson();
-                Questions[] obj1=gson.fromJson(result,Questions[].class);//class ka array
-                questionList=new ArrayList<>(Arrays.asList(obj1));//convert kro list of question ko array list mein
+//                Gson gson=new Gson();
+//                Questions[] obj1=gson.fromJson(result,Questions[].class);//class ka array
+//                questionList=new ArrayList<>(Arrays.asList(obj1));//convert kro list of question ko array list mein
 
             }
             catch(Exception e)

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile | FinSim</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container narrow">
+    <h1>Profile Settings</h1>
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+    <form method="post" th:action="@{/profile}" class="form">
+        <label>Field to Update
+            <select name="field" required>
+                <option value="password">Password</option>
+                <option value="phone">Phone</option>
+                <option value="email">Email</option>
+            </select>
+        </label>
+        <label>New Value<input type="text" name="value" required></label>
+        <div class="actions">
+            <button type="submit" class="btn primary">Update</button>
+            <a th:href="@{/home}" class="btn secondary">Back</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

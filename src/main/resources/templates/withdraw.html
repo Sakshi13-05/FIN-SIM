@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Withdraw | FinSim</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container narrow">
+    <h1>Withdraw Money</h1>
+    <p class="hint" th:text="'Daily withdrawal limit: ₹' + ${#numbers.formatDecimal(wlimit, 1, 2)}"></p>
+    <form method="post" th:action="@{/withdraw}" class="form">
+        <label>Amount<input type="number" name="amount" step="0.01" min="0.01" required></label>
+        <div class="actions">
+            <button type="submit" class="btn primary">Withdraw</button>
+            <a th:href="@{/home}" class="btn secondary">Back</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

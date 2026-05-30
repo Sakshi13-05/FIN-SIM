@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Transfer | FinSim</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container narrow">
+    <h1>Transfer Funds</h1>
+    <form method="post" th:action="@{/transfer}" class="form">
+        <label>Receiver Username<input type="text" name="receiver" required></label>
+        <label>Amount<input type="number" name="amount" step="0.01" min="0.01" required></label>
+        <div class="actions">
+            <button type="submit" class="btn primary">Transfer</button>
+            <a th:href="@{/home}" class="btn secondary">Back</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

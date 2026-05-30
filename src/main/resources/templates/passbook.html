@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Passbook | FinSim</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container wide">
+    <div class="topbar">
+        <h1>Passbook</h1>
+        <a th:href="@{/home}" class="btn secondary">Back</a>
+    </div>
+
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>Date &amp; Time</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Balance</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="tx : ${transactions}">
+            <td th:text="${#temporals.format(tx.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+            <td th:text="${tx.description}"></td>
+            <td th:text="'₹' + ${#numbers.formatDecimal(tx.amount, 1, 2)}"></td>
+            <td th:text="'₹' + ${#numbers.formatDecimal(tx.balance, 1, 2)}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(transactions)}">
+            <td colspan="4" class="empty">No transactions yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

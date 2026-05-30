@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | FinSim'">FinSim</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="header" th:if="${showHeader != false}">
+        <h1 th:text="${pageTitle} ?: 'FinSim'">FinSim</h1>
+        <p class="subtitle" th:if="${subtitle}" th:text="${subtitle}"></p>
+    </header>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <main th:replace="${content}">Content</main>
+</div>
+</body>
+</html>

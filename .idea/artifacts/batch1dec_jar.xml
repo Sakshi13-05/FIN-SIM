@@ -1,0 +1,10 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="batch1dec:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/batch1dec_jar</output-path>
+    <root id="archive" name="batch1dec.jar">
+      <element id="module-output" name="batch1dec" />
+      <element id="library" level="project" name="json-20220320" />
+      <element id="library" level="project" name="gson-2.11.0" />
+    </root>
+  </artifact>
+</component>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | FinSim</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container narrow">
+    <h1>Customer Login</h1>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+    <form method="post" th:action="@{/login}" class="form">
+        <label>Username<input type="text" name="username" required></label>
+        <label>Password<input type="password" name="password" required></label>
+        <div class="actions">
+            <button type="submit" class="btn primary">Login</button>
+            <a th:href="@{/}" class="btn secondary">Back</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

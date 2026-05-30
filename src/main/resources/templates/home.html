@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home | FinSim</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <div>
+            <h1 th:text="'Welcome, ' + ${user.username}">Welcome</h1>
+            <p class="balance" th:text="'Balance: ₹' + ${#numbers.formatDecimal(user.balance, 1, 2)}">Balance</p>
+        </div>
+        <a th:href="@{/logout}" class="btn secondary">Logout</a>
+    </div>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <div class="card-grid">
+        <a class="card" th:href="@{/deposit}"><h2>Deposit</h2></a>
+        <a class="card" th:href="@{/withdraw}"><h2>Withdraw</h2></a>
+        <a class="card" th:href="@{/profile}"><h2>Profile</h2></a>
+        <a class="card" th:href="@{/transfer}"><h2>Transfer</h2></a>
+        <a class="card" th:href="@{/passbook}"><h2>Passbook</h2></a>
+    </div>
+</div>
+</body>
+</html>
